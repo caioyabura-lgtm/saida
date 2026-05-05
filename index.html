@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Saidas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <p class="rotulo">Controle de gastos</p>
+      <h1>Registro de saida</h1>
+    </header>
+
+    <form id="form-gasto" class="formulario">
+      <div class="campo campo-oculto">
+        <label for="data">Data</label>
+        <input type="date" id="data" name="data" required>
+      </div>
+
+      <div class="campo">
+        <label for="valor">Valor</label>
+        <input type="number" id="valor" name="valor" min="0" max="1000" step="0.01" placeholder="0,00" required>
+      </div>
+
+      <fieldset class="campo categorias">
+        <legend>Categoria</legend>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Alimentacao" required>
+          <span>Alimentacao</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Transporte">
+          <span>Transporte</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Mercado">
+          <span>Mercado</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Farmacia">
+          <span>Farmacia</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Contas">
+          <span>Contas</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Lazer">
+          <span>Lazer</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Manutencao">
+          <span>Manutencao</span>
+        </label>
+
+        <label class="categoria-opcao">
+          <input type="radio" name="categoria" value="Outros">
+          <span>Outros</span>
+        </label>
+      </fieldset>
+
+      <div class="campo">
+        <label for="descricao">Descricao</label>
+        <input type="text" id="descricao" name="descricao" placeholder="Ex: almoco, combustivel, boleto">
+      </div>
+
+      <input type="hidden" id="mapa" name="mapa">
+
+      <div class="campo campo-largo">
+        <label for="notaFiscal">Nota fiscal</label>
+        <input type="file" id="notaFiscal" name="notaFiscal" accept="image/*" capture="environment">
+      </div>
+
+      <button type="submit" class="botao-principal" id="btn-salvar">Registrar gasto</button>
+    </form>
+
+    <p id="mensagem" class="mensagem" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

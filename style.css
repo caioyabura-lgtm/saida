@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #18212b;
+  background: #f4f6f5;
+}
+
+.app {
+  width: min(100%, 430px);
+}
+
+.topo {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.rotulo {
+  margin: 0 0 6px;
+  color: #637064;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce3df;
+  border-radius: 8px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.campo-oculto {
+  display: none;
+}
+
+label,
+legend {
+  color: #2d3a35;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+input,
+button {
+  min-height: 48px;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  color: #18212b;
+  background: #ffffff;
+  border: 1px solid #bfc9c4;
+  border-radius: 7px;
+}
+
+input:focus {
+  outline: 3px solid #c9dcff;
+  border-color: #376fc4;
+}
+
+input[type="file"] {
+  padding: 10px;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.categorias legend {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+}
+
+.categoria-opcao {
+  position: relative;
+  min-width: 0;
+}
+
+.categoria-opcao input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.categoria-opcao span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 10px;
+  color: #2d3a35;
+  text-align: center;
+  background: #f1f4f2;
+  border: 1px solid #cbd5cf;
+  border-radius: 7px;
+}
+
+.categoria-opcao input:checked + span {
+  color: #ffffff;
+  background: #176b4d;
+  border-color: #176b4d;
+}
+
+.categoria-opcao input:focus + span {
+  outline: 3px solid #c9dcff;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.botao-principal {
+  color: #ffffff;
+  background: #176b4d;
+}
+
+.mensagem {
+  min-height: 24px;
+  margin: 12px 0 0;
+  color: #52605a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mensagem.sucesso {
+  color: #176b4d;
+}
+
+.mensagem.erro {
+  color: #b42318;
+}
+
+@media (max-height: 680px) {
+  body {
+    align-items: flex-start;
+  }
+}
